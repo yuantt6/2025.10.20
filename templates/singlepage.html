@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Single Page Pagination</title>
+    <style>
+        .page {
+            display: none;
+        }
+        .active {
+            display: block;
+        }
+        button {
+            margin: 5px;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <button data-page="1">Page 1</button>
+    <button data-page="2">Page 2</button>
+    <button data-page="3">Page 3</button>
+
+    <div class="page active" id="page1">
+        <h1>This is page 1</h1>
+    </div>
+    <div class="page" id="page2">
+        <h1>This is page 2</h1>
+    </div>
+    <div class="page" id="page3">
+        <h1>This is page 3</h1>
+    </div>
+
+    <script>
+        const buttons = document.querySelectorAll('button');
+        const pages = document.querySelectorAll('.page');
+
+        buttons.forEach(button => {
+            button.addEventListener('click', function() {
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                const pageId = 'page' + this.dataset.page;
+                document.getElementById(pageId).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
